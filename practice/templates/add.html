@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить проверку</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Добавление проверки</h1>
+    <form method="post" class="card-form">
+        <label>Название объекта
+            <input type="text" name="object_name" required>
+        </label>
+        <label>ИНН
+            <input type="text" name="inn" required>
+        </label>
+        <label>Дата проверки
+            <input type="date" name="check_date" required>
+        </label>
+        <label>Тип проверки
+            <select name="check_type" required>
+                <option value="Плановая">Плановая</option>
+                <option value="Внеплановая">Внеплановая</option>
+            </select>
+        </label>
+        <label>Выявленное нарушение
+            <textarea name="violation" rows="3"></textarea>
+        </label>
+        <label>Статус
+            <select name="status" required>
+                <option value="Нарушений нет">Нарушений нет</option>
+                <option value="Выявлены нарушения">Выявлены нарушения</option>
+            </select>
+        </label>
+        <div class="actions">
+            <button type="submit">Сохранить</button>
+            <a href="/" class="reset">Отмена</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
